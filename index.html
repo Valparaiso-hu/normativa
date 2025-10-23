@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chile City RP</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #9b00ff, #ff00cc, #9b00ff, #ff00cc);
+      background-size: 400% 400%;
+      animation: fondo 10s ease infinite;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    @keyframes fondo {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      cursor: pointer;
+      width: 35px;
+      height: 25px;
+    }
+    .menu-btn span {
+      display: block;
+      width: 100%;
+      height: 5px;
+      background: #fff;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      box-shadow: 0 0 10px #ff00cc;
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 230px;
+      height: 100%;
+      background: rgba(20, 0, 30, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px #ff00cc;
+      padding-top: 80px;
+      transition: 0.3s;
+      z-index: 999;
+    }
+    nav.open {
+      left: 0;
+    }
+    nav a {
+      display: block;
+      color: #fff;
+      padding: 14px 25px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255, 0, 204, 0.2);
+      text-shadow: 0 0 8px #ff00cc;
+    }
+
+    main {
+      margin-top: 100px;
+      text-align: center;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    section {
+      display: none;
+      animation: aparecer 0.5s ease;
+    }
+    section.active {
+      display: block;
+    }
+    @keyframes aparecer {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc;
+    }
+    h2 {
+      color: #ffccff;
+      text-shadow: 0 0 8px #ff00cc;
+    }
+    p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .bienvenida h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .bienvenida h2 {
+      font-size: 24px;
+      color: #ffccff;
+      text-shadow: 0 0 10px #ff00cc;
+    }
+
+    /* Estilos VIP hints */
+    .vip-hint {
+      border: 2px solid #FFD700;
+      border-radius: 8px;
+      margin: 20px auto;
+      max-width: 800px;
+      background: rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .vip-hint .header {
+      background: #FFD700;
+      padding: 10px 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #000;
+    }
+    .vip-hint .content {
+      padding: 15px 20px;
+      color: #fff;
+      text-align: left;
+    }
+    .vip-hint .valor {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: rgba(255,255,255,0.1);
+      border-top: 1px solid #FFD700;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vip-hint .valor input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      width: 120px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-btn" id="menu-btn">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="menu">
+    <a href="#" data-target="inicio">Inicio</a>
+    <a href="#" data-target="discord">Normativa Discord</a>
+    <a href="#" data-target="roleplay">Normativa Roleplay</a>
+    <a href="#" data-target="conceptos">Conceptos de Roleplay</a>
+    <a href="#" data-target="robos">Normativa Robos ERLC</a>
+    <a href="#" data-target="zonas">Zonas seguras ERLC</a>
+    <a href="#" data-target="armas">Armas y Calibres</a>
+    <a href="#" data-target="entornos">Sistema Entornos</a>
+<a href="#" data-target="streamer">Normativa Streamer</a>
+<a href="#" data-target="ck"> Sistema CK</a>
+<a href="#" data-target="cuerpo"> Cuerpo </a>
+    <a href="#" data-target="vips">Beneficios VIP</a>
+  </nav>
+
+  <main>
+    <section id="inicio" class="bienvenida active">
+      <h1>Bienvenido a Chile City RP</h1>
+      <h2>Chile City RP, Es un servidor desarrollado por Mr Badilla y rodri.ex.e, Este servidor esta hecho para disfrutar de la mejor manera el roleplay, Contamos con un bot propio con todas sus funciones correspondientes para mejorar el roleplay, Solo crea tu dni y podras rolear con nosotros.</h2>
+    </section>
+
+    <section id="discord">
+      <h1>Normativa Discord</h1>
+<h2> Recuerda respetar las normativas establecidas en este servidor.</h2>
+      <div style="border: 2px solid #FFD700; padding: 15px; margin: 20px 0; border-radius: 10px; font-family: Arial, sans-serif;">
+  <h3 style="color: #FFD700; text-align: center;">Normativa General de la Comunidad</h3>
+  <ul style="list-style-type: none; padding: 0;">
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Respeto:</strong> Es muy importante que nuestra comunidad tenga respeto entre ellos, eso nos hará destacar por tener uno de los mejores roles que el rol Chileno puede ofrecer.
+    </li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Toxicidad:</strong> La toxicidad en nuestro servidor está estrictamente prohibida, esto es para no desarrollar una comunidad tóxica y ser mayormente una comunidad sana.
+    </li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Plagio:</strong> Como nosotros ya nombramos, el plagio de esta normativa o de otras cosas del servidor está estrictamente prohibido. Realizar esto puede llevar a una blacklist directa del servidor.
+    </li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Filtración de Datos:</strong> Está estrictamente prohibida la filtración de datos importantes de usuarios como sus caras, números de teléfono, etc.
+    </li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Promoción:</strong> Está estrictamente prohibido que miembros de nuestra comunidad realicen promoción de otras comunidades o servidores, ya que esto nos puede perjudicar como servidor.
+    </li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Spam:</strong> Está estrictamente prohibido hacer spam de otros servidores en nuestra comunidad o enviar mensajes repetitivos (spam) al MD de otros usuarios.
+    </li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;">
+      <strong>Contenido Inapropiado:</strong> En nuestro servidor está estrictamente prohibido enviar contenido inapropiado como fotos sensuales o videos pornográficos a otros usuarios.
+    </li>
+    <li style="padding: 10px 0;">
+      <strong>Micrófono y Audífonos:</strong> Para rolear en nuestro servidor es esencial tener un micrófono en buen estado para poder hablar. El uso de audífonos queda a gusto de cada persona.
+    </li>
+  </ul>
+</div>
+    </section>
+
+    <section id="roleplay">
+      <h1>Normativa Roleplay</h1>
+      <div style="border: 2px solid #FFD700; padding: 15px; margin: 20px 0; border-radius: 10px; font-family: Arial, sans-serif;">
+  <h3 style="color: #FFD700; text-align: center;">Normativa Roleplay</h3>
+  <ul style="list-style-type: none; padding: 0;">
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Nombres IC:</strong> Es importante que los DNI tengan nombres reales y no nombres falta de respeto.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Uso de Deep Web:</strong> Es importante que al usar la deep web eviten insultarse de manera OOC ya que este es un canal totalmente IC.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Robo a Cuerpos Abatidos:</strong> No se puede robar a cuerpos abatidos a menos que sean una OD y estén dentro de su HQ.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Vestimenta:</strong> Los usuarios deben usar ropa realista al momento de rolear.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Facciones Legales:</strong> No se pueden realizar roles agresivos contra SAMU o bomberos.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Roles Agresivos:</strong> Para realizar roles agresivos deberán estar mínimo 4 carabineros y el moderador deberá enviar el anuncio de que están en servicio.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Abuso de Facción:</strong> Está totalmente prohibido abusar de una facción o trabajo legal a beneficio de tu personaje. Ejemplo: robar armas de carabineros.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Roleo de OD sin serlo:</strong> Para rolear como OD deberás pertenecer a una y tener el rol correspondiente en el servidor principal y el servidor de OD.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Contacto IC:</strong> Durante el rol los jugadores deben comunicarse de forma IC y no OOC.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Rolear en Escena:</strong> Para rolear deberás estar obligatoriamente en una escena (Esc) y tener micrófono.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Doble Facción:</strong> No puedes pertenecer a dos facciones de tiempo completo.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Robo a EMS:</strong> No puedes robar a EMS mientras estén en servicio.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>DNI:</strong> Todo usuario que esté roleando deberá portar su DNI físico dentro del juego.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Abuso de Mecánicas:</strong> Está prohibido abusar de las mecánicas del juego.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Eliminación de Patentes:</strong> Está estrictamente prohibido eliminar la patente de un vehículo en uso en el taller mecánico.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Uso de Graffiti sin ser de OD:</strong> Para usar graffiti deberás pertenecer a una OD.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Publicidad:</strong> Está prohibido entrar al servidor para publicitar otros servidores.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Matar en Sigilo:</strong> Está estrictamente prohibido el asesinato sigiloso dentro del servidor.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Traspaso de Pertenencias:</strong> Está prohibido el traspaso de pertenencias durante un CK.</li>
+    <li style="padding: 10px 0;"><strong>Acoso:</strong> No se tolerará ningún tipo de acoso dentro del servidor.</li>
+  </ul>
+</div>
+    </section>
+
+    <section id="conceptos">
+      <h1>Conceptos de Roleplay</h1>
+     
+<div style="border: 2px solid #FFD700; padding: 15px; margin: 20px 0; border-radius: 10px; font-family: Arial, sans-serif;">
+  <h3 style="color: #FFD700; text-align: center;">Conceptos de Roleplay</h3>
+  <ul style="list-style-type: none; padding: 0;">
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Admin Abuse (AA):</strong> Se define cuando una persona con comandos de administrador abusa de ellos a beneficio propio o para molestar a alguien.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>PowerGaming (PG):</strong> Realizar acciones imposibles de realizar en la vida real.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>PowerGaming 2 (PG2):</strong> Evasión o forzar rol a beneficio de tu personaje.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>MetaGaming (MG):</strong> Utilizar información de canales OOC a beneficio de tu personaje IC.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>MetaGaming 2 (MG2):</strong> Confusión de canales IC con canales OOC.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>MetaKill (MK):</strong> Abatir a un usuario sin motivo IC o por motivos OOC.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>BunnyJump (BJ):</strong> Saltar repetidamente para ir más rápido o esquivar balas.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Spawn Kill (SK):</strong> Abatir a un usuario en la zona de spawn apenas ingrese al servidor.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>DeathMatch (DM):</strong> Matar a un usuario sin un motivo válido o sin rol previo.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Team Kill (TK):</strong> Abatir a alguien de tu mismo equipo sin un rol de por medio.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Ghosting:</strong> Revelar tu ubicación mientras estás abatido.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Bad Driving (BD):</strong> Conducir de forma temeraria o irrealista.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Nulo Rol de Choque (NRC):</strong> No rolear un choque cuando eres chocado o chocas contra algo.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Nulo Rol de Entorno (NRE):</strong> No rolear un entorno.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Nulo Rol de Heridas (NRH):</strong> No rolear heridas.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Nulo Rol de Arma (NRA):</strong> No rolear el arma (prepararla). Aplica para armas de medio y alto calibre.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>ZigZag (ZZ):</strong> Moverse en forma zigzag durante un tiroteo para evitar disparos, considerado irrealista.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>No Valorar Vida del Personaje (NVVPJ):</strong> No valorar la vida de tu personaje.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>-/me:</strong> Para rolear acciones que no pueden realizarse en el juego. Ejemplo: <em>- /me prepara arma</em>.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>-/do:</strong> Para rolear el entorno de tu personaje.</li>
+    <li style="border-bottom: 1px solid #FFD700; padding: 10px 0;"><strong>Car Jacked (CJ):</strong> Robar un vehículo sin un rol previo.</li>
+    <li style="padding: 10px 0;"><strong>Revenge Kill (RK):</strong> Volver al lugar donde te mataron para vengarte de tu asesino.</li>
+  </ul>
+</div>
+    </section>
+
+    <section id="robos">
+      <h1>Normativa Robos ERLC</h1>
+     <div class="vip-hint">
+  <div class="header">Robo a Banco / Joyería</div>
+  <div class="content">
+    <p>
+      • Mínimo 7 Carabineros en servicio<br>
+      • Mínimo 3 Rehenes<br>
+      • Armamento Permitido: Alto Calibre<br>
+      • Asaltantes Mínimos: 4<br>
+      • Tiempo de espera: 20 min
+    </p>
+  </div>
+  <div class="valor"><span>Recompensa:</span><strong>6.000.000</strong></div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">Robo a Copec</div>
+  <div class="content">
+    <p>
+      • Mínimo 5 Carabineros en servicio<br>
+      • Mínimo 1 Rehenes<br>
+      • Armamento Permitido: Medio Calibre<br>
+      • Asaltantes Mínimos: 2<br>
+      • Tiempo de espera: 15 min
+    </p>
+  </div>
+  <div class="valor"><span>Recompensa:</span><strong>1.000.000</strong></div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">Robo a Cajero</div>
+  <div class="content">
+    <p>
+      • Mínimo 5 Carabineros en servicio<br>
+      • Mínimo 0 Rehenes<br>
+      • Armamento Permitido: Bajo Calibre<br>
+      • Asaltantes Mínimos: 2<br>
+      • Tiempo de espera: 10 min
+    </p>
+  </div>
+  <div class="valor"><span>Recompensa:</span><strong>1.000.000</strong></div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">Robo a Casa</div>
+  <div class="content">
+    <p>
+      • Mínimo 5 Carabineros en servicio<br>
+      • Mínimo 2 Rehenes<br>
+      • Armamento Permitido: Medio Calibre<br>
+      • Asaltantes Mínimos: 4<br>
+      • Tiempo de espera: 8 min
+    </p>
+  </div>
+  <div class="valor"><span>Recompensa:</span><strong>2.000.000</strong></div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">Robo a Ciudadano</div>
+  <div class="content">
+    <p>
+      • Mínimo 5 Carabineros en servicio<br>
+      • Mínimo 0 Rehenes<br>
+      • Armamento Permitido: Bajo Calibre<br>
+      • Asaltantes Mínimos: 2<br>
+      • Tiempo de espera: 5 min
+    </p>
+  </div>
+  <div class="valor"><span>Recompensa:</span><strong>500.000</strong></div>
+</div>
+    </section>
+
+    <section id="zonas">
+      <h1>Zonas seguras del mapa de ERLC</h1>
+      <p>Las zonas seguras en el mapa son áreas donde no se permite realizar roles agresivos. Si observas a alguien infringiendo esta norma, por favor, llama al moderador utilizando el comando <code>!mod</code> y él tomará las acciones correspondientes.</p>
+
+<h3>Zonas Seguras:</h3>
+<ul>
+  <li><strong>Hospital:</strong> Área de atención médica donde no se permite ningún acto de violencia.</li>
+  <li><strong>Spawn:</strong> Zona de aparición inicial del jugador; está prohibido realizar roles agresivos en sus inmediaciones.</li>
+  <li><strong>Mecánicos:</strong> Talleres de reparación de vehículos; se debe mantener la paz y el respeto en estas áreas.</li>
+  <li><strong>Zonas de trabajo:</strong> Áreas designadas para actividades laborales; no se permite la violencia ni el robo.</li>
+  <li><strong>Cuarteles policiales:</strong> Instalaciones de las fuerzas del orden; cualquier acto delictivo en estas zonas está estrictamente prohibido.</li>
+</ul>
+    </section>
+
+    <section id="armas">
+      <h1>Armas y sus calibres</h1> <p> Recordatorio, Las armas de alto calibre no podran ser utilizadas en ciudad y las armas de medio calibre pueden ser utilizadas en ciudad con alerta amarilla </p>
+      <div style="border: 2px solid #FFD700; padding: 10px; margin: 20px 0; font-family: Arial, sans-serif;">
+  <h3 style="text-align: center; color: #FFD700;">Selección de Armas y Calibres</h3>
+  <table style="width: 100%; border-collapse: collapse; text-align: center;">
+    <thead>
+      <tr>
+        <th style="border: 1px solid #FFD700; padding: 8px; background-color: #FFD700; color: white;">ARMA</th>
+        <th style="border: 1px solid #FFD700; padding: 8px; background-color: #FFD700; color: white;">BAJO</th>
+        <th style="border: 1px solid #FFD700; padding: 8px; background-color: #FFD700; color: white;">MEDIO</th>
+        <th style="border: 1px solid #FFD700; padding: 8px; background-color: #FFD700; color: white;">ALTO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Téc-9</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Ak-47</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Sniper</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Skorpion</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Escopeta</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Colt M1911</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Desert Eagle</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #FFD700; padding: 8px;">Pistolas</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;">✅</td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+        <td style="border: 1px solid #FFD700; padding: 8px;"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    </section>
+<section id="ck">
+<h1> Tipos de CK </h1>
+<div class="vip-hint">
+  <div class="header">CK Administrativo</div>
+  <div class="content">
+    <p>
+      Este CK ocurre cuando un miembro de la administración decide realizarte un CK, ya sea porque cometiste mucho anti rol u otras faltas graves.
+    </p>
+  </div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">CK Voluntario</div>
+  <div class="content">
+    <p>
+      Este CK es cuando tú mismo deseas hacerte un CK voluntario. Cabe aclarar que para hacerlo deberás tener al menos tus antecedentes pagados, ya que muchos usuarios se hacen CK para evitar pagarlos.
+    </p>
+  </div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">CK Policial</div>
+  <div class="content">
+    <p>
+      Este CK ocurre cuando el personaje recibe una condena a cadena perpetua o acumula un total de 25.000.000 en antecedentes penales. Una vez alcanzado este monto, Carabineros te trasladará hacia la cárcel (Centro Penitenciario) y serás puesto en cadena perpetua.
+    </p>
+  </div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">CK Médico</div>
+  <div class="content">
+    <p>
+      Este CK ocurre cuando el médico determina que ya no te encuentras con vida. En ese caso, el médico deberá abrir un ticket y solicitar el CK al staff.
+    </p>
+  </div>
+</div>
+
+<div class="vip-hint">
+  <div class="header">CK Criminal</div>
+  <div class="content">
+    <p>
+      Este CK ocurre cuando un líder decide hacerle CK a un miembro de su OD presentando motivos válidos ante la administración.
+    </p>
+  </div>
+</div>
+</section>
+<section id="streamer">
+<h1> Normativa Streamer </h1>
+<ul>
+  <li>
+    <strong>Comportamiento:</strong> Mientras el streamer está en directo deberá tratar de tener un comportamiento apto y adecuado para la comunidad. Deberá evitar hacer antiroles para dar un gran ejemplo al servidor.
+  </li>
+  <li>
+    <strong>Sanciones:</strong> El hecho de que el streamer se encuentre en directo no quiere decir que no será sancionado. Al contrario, el streamer puede ser sancionado después del directo por el moderador que estaba moderando durante la transmisión.
+  </li>
+  <li>
+    <strong>Reportes:</strong> Cuando un streamer se encuentre en un caso moderador deberá apagar el audio para evitar que se filtren conversaciones o insultos hacia la transmisión.
+  </li>
+  <li>
+    <strong>Abuso:</strong> Está estrictamente prohibido que los usuarios entren a la transmisión del streamer para ver su ubicación o ir a molestarlo. Si esto ocurre, el streamer puede solicitar ayuda a la administración, y un miembro del staff acudirá a asistirlo.
+  </li>
+</ul>
+</section>
+    <section id="entornos">
+      <h1>Sistema Entornos</h1>
+      <p>Al momento de realizar un robo deberas enviar el entorno con el
+comando / entorno especificando todo lo que realizaste, en que te fuiste, quienes participaron (anonimamente), Si tienes rehenes y todo esto.</p>
+
+<p> Ejemplo de entorno:
+
+Se veria un sujeto
+robar un Chevrolet Camaro SS En las condes, El sujeto estaria armado y se dirige a asaltar la
+copec.</p>
+    </section>
+<section id="cuerpo">
+<div class="vip-hint">
+  <div class="header">Cuerpo</div>
+  <div class="content">
+    <p>
+      El cuerpo que se utiliza en el servidor es el cuerpo cuadrado (Cuerpo de NPC).<br>
+      En caso de utilizar otro cuerpo que no sea este, podrías ser sancionado por un miembro del staff.
+    </p>
+  </div>
+</div>
+</section>
+
+    <section id="vips">
+      <h1>Beneficios VIP</h1>
+
+      <div class="vip-hint">
+        <div class="header">Vip Chile City +</div>
+        <div class="content">
+          <p>• Vehículo Concesionario VIP<br>
+             • 1 Casa de 2 Pisos<br>
+             • Chat Exclusivo con el staff<br>
+             • Color a elección<br>
+             • 18.000.000 IC</p>
+        </div>
+        <div class="valor">
+          <span>Valor:</span>
+          <input type="text" value="200 Robux">
+        </div>
+      </div>
+
+      <div class="vip-hint">
+        <div class="header">Vip Chile City RP</div>
+        <div class="content">
+          <p>• Vehículo Concesionario VIP<br>
+             • 1 Casa de 2 Pisos<br>
+             • Chat Exclusivo con el staff<br>
+             • Color a Elección<br>
+             • 15.000.000 IC</p>
+        </div>
+        <div class="valor">
+          <span>Valor:</span>
+          <input type="text" value="150 Robux">
+        </div>
+      </div>
+
+      <div class="vip-hint">
+        <div class="header">Vip Diamante</div>
+        <div class="content">
+          <p>• Vehículo Concesionario<br>
+             • 1 Casa de 1 Piso<br>
+             • Chat Exclusivo con el staff<br>
+             • Color a Elección<br>
+             • 12.000.000 IC</p>
+        </div>
+        <div class="valor">
+          <span>Valor:</span>
+          <input type="text" value="100 Robux">
+        </div>
+      </div>
+
+      <div class="vip-hint">
+        <div class="header">Vip Platino</div>
+        <div class="content">
+          <p>• Vehículo de Concesionario<br>
+             • 1 Casa de 1 Piso<br>
+             • Chat Exclusivo con el staff<br>
+             • Color a elección<br>
+             • 8.000.000 IC</p>
+        </div>
+        <div class="valor">
+          <span>Valor:</span>
+          <input type="text" value="80 Robux">
+        </div>
+      </div>
+
+      <div class="vip-hint">
+        <div class="header">Vip Oro</div>
+        <div class="content">
+          <p>• Vehículo de Concesionario<br>
+             • Chat Exclusivo con el staff<br>
+             • Color a elección<br>
+             • 5.000.000 IC</p>
+        </div>
+        <div class="valor">
+          <span>Valor:</span>
+          <input type="text" value="50 Robux">
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    const sections = document.querySelectorAll('section');
+    const links = document.querySelectorAll('nav a');
+
+    menuBtn.addEventListener('click', () => {
+      menu.classList.toggle('open');
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = link.getAttribute('data-target');
+
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+
+        menu.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
