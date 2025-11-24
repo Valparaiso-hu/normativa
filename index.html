@@ -5,18 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Chile City RP - Normativa</title>
 
-  <!-- Google Font + Font Awesome -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
     :root{
-      --accent:#ff8800;
+      --accent:#ff8800; /* Naranja principal */
       --dark:#0b0b0b;
       --gold:#FFD700;
       --glass: rgba(255,255,255,0.04);
       --glass-strong: rgba(0,0,0,0.45);
       --text:#fff;
+      --button-purple: linear-gradient(90deg, #8a4bff, #c86bff); 
+      /* Colores para el menú de pastilla adaptado al tono de la web */
+      --menu-bg: rgba(0, 0, 0, 0.7); 
+      --menu-item-bg: rgba(255, 255, 255, 0.08); 
+      --menu-item-hover: rgba(255, 136, 0, 0.2); 
+      /* Nuevo: Gradiente Naranja/Amarillo para botón activo */
+      --menu-active-gradient: linear-gradient(135deg, #ff8800, #ffb347); 
     }
 
     html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:#111;}
@@ -37,28 +43,100 @@
       100%{background-position:0% 50%}
     }
 
-    /* Top nav with FA icons */
+    /* --- CARGADOR DE IMAGEN GIRATORIO (SPINNER) --- */
+    @keyframes spin {
+        0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
+        100% { transform: translate(-50%, -50%) rotate(360deg); opacity: 1; }
+    }
+    #loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9); /* Fondo semi-oscuro */
+        z-index: 9998;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease;
+    }
+    #loading-image {
+        position: absolute;
+        width: 80px; /* Ajusta el tamaño del logo de carga */
+        height: 80px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 30px rgba(255, 136, 0, 0.5); /* Sombra naranja para destacar */
+    }
+    .spinning {
+        animation: spin 1.5s linear infinite;
+    }
+
+    /* Oculta el contenido hasta que el spinner termine */
+    body.loading > .container, body.loading > header.topbar {
+        opacity: 0;
+    }
+
+
+    /* --- NUEVO ESTILO: MENÚ DE PASTILLA SUPERIOR --- */
     header.topbar{
       position:fixed;left:0;right:0;top:0;z-index:1200;
       display:flex;align-items:center;justify-content:center;
-      gap:28px;padding:12px 10px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.35));
-      backdrop-filter: blur(6px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      padding:15px 10px; 
+      background: transparent;
     }
-    header.topbar a{
-      color:#fff;font-size:20px;text-decoration:none;
-      display:flex;flex-direction:column;align-items:center;gap:6px;
-      opacity:.95;
-      transition:transform .18s ease, color .18s ease;
+    
+    .pill-menu-container {
+        display: flex;
+        align-items: center;
+        /* Estilo de la "pastilla" oscura que contiene los iconos */
+        background: var(--menu-bg); 
+        border-radius: 50px; /* Forma de pastilla */
+        padding: 8px 15px; 
+        box-shadow: 0 4px 20px rgba(0,0,0,0.6), 0 0 0 2px rgba(255, 136, 0, 0.2); 
+        backdrop-filter: blur(8px);
     }
-    header.topbar a small{font-size:11px;color:rgba(255,255,255,0.8);display:block;margin-top:4px}
-    header.topbar a:hover{transform:translateY(-6px);color:var(--accent)}
-    header.topbar a .fa-lg{filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));}
+    
+    .pill-menu-container a {
+      color:#fff;
+      font-size:24px; 
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width: 45px; 
+      height: 45px;
+      border-radius: 50%; 
+      margin: 0 5px; 
+      transition: background 0.2s ease, transform 0.2s ease;
+      opacity: 0.8;
+    }
+    
+    .pill-menu-container a:hover{
+      opacity: 1;
+      transform: translateY(-2px) scale(1.05);
+      background: var(--menu-item-hover); /* Pequeño highlight al pasar el ratón */
+    }
+
+    /* CAMBIO A NARANJA: Estilo activo */
+    .pill-menu-container a.active {
+      background: var(--menu-active-gradient); 
+      opacity: 1;
+      box-shadow: 0 0 10px rgba(255, 136, 0, 0.7); /* Sombra naranja */
+    }
+    /* --- FIN NUEVO ESTILO --- */
+
 
     /* layout */
     .container{
-      max-width:1100px;margin:120px auto 60px;padding:0 18px;
+      max-width:1100px;
+      margin:120px auto 60px; 
+      padding:0 18px;
+      transition: opacity 0.5s ease;
     }
 
     section{
@@ -67,6 +145,10 @@
       border-radius:12px;
       border: 1px solid rgba(255,255,255,0.03);
       box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    /* Hidden section style - only visible section is active */
+    section:not(.active) {
+        display: none;
     }
 
     h1,h2{
@@ -78,6 +160,7 @@
 
     p{color:rgba(255,255,255,0.95);line-height:1.6;font-size:15px}
     code{background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px;font-family:monospace}
+
 
     /* vip hints (kept from your original style) */
     .vip-hint{
@@ -106,21 +189,6 @@
     table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif}
     th,td{padding:10px;border:1px solid rgba(255,215,0,0.12);text-align:center}
     thead th{background:var(--gold);color:#111;font-weight:700}
-
-    /* menu lateral (hamburger) kept for compatibility with original */
-    .menu-btn{
-      position:fixed;left:18px;top:18px;z-index:1300;width:36px;height:28px;cursor:pointer;
-      display:flex;flex-direction:column;justify-content:space-between;
-    }
-    .menu-btn span{display:block;height:4px;background:#fff;border-radius:6px;box-shadow:0 0 10px rgba(0,0,0,0.6)}
-    nav.side-menu{
-      position:fixed;left:-260px;top:0;width:240px;height:100%;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.45));
-      padding-top:80px;box-shadow: 4px 0 30px rgba(0,0,0,0.6);transition:left .28s ease;z-index:1250;
-      border-right:1px solid rgba(255,255,255,0.03);
-    }
-    nav.side-menu.open{left:0}
-    nav.side-menu a{display:block;color:#fff;padding:14px 18px;text-decoration:none;font-weight:600}
-    nav.side-menu a:hover{background:rgba(255,136,0,0.08);color:var(--accent)}
 
     /* VIP selection menu (emoji buttons) */
     .vip-selector{
@@ -155,59 +223,57 @@
     footer{margin:36px auto 80px; text-align:center;color:rgba(255,255,255,0.7)}
     /* responsive */
     @media (max-width:820px){
-      header.topbar{gap:14px;padding:10px}
-      .container{margin-top:140px}
+      .pill-menu-container {
+        padding: 8px 10px;
+      }
+      .pill-menu-container a {
+        width: 40px; 
+        height: 40px;
+        font-size: 20px;
+        margin: 0 3px;
+      }
+      .container{margin-top:100px} /* Menos espacio en móvil */
       .vip-selector{top:-18px}
+    }
+    @media (max-width:450px){
+      .pill-menu-container {
+        flex-wrap: wrap; /* Permite que el menú se envuelva en móvil si hay muchos items */
+        justify-content: center;
+        width: 95%;
+      }
     }
   </style>
 </head>
-<body>
+<body class="loading">
 
-  <!-- Menu button (left) -->
-  <div class="menu-btn" id="menuBtn" aria-label="Abrir menú">
-    <span></span><span></span><span></span>
+  <div id="loading-overlay">
+    <img id="loading-image" src="https://cdn.discordapp.com/icons/1429630673509154938/b0b3b8e36964c53db8a79d944eb391bb.png?size=4096" alt="Logo de Carga" class="spinning">
   </div>
 
-  <!-- Side menu (original links) -->
-  <nav class="side-menu" id="sideMenu" aria-label="Menú lateral">
-    <a href="#" data-target="inicio">Inicio</a>
-    <a href="#" data-target="discord">Normativa Discord</a>
-    <a href="#" data-target="roleplay">Normativa Roleplay</a>
-    <a href="#" data-target="conceptos">Conceptos de Roleplay</a>
-    <a href="#" data-target="robos">Normativa Robos ERLC</a>
-    <a href="#" data-target="zonas">Zonas seguras ERLC</a>
-    <a href="#" data-target="armas">Armas y Calibres</a>
-    <a href="#" data-target="entornos">Sistema Entornos</a>
-    <a href="#" data-target="streamer">Normativa Streamer</a>
-    <a href="#" data-target="ck">Sistema CK</a>
-    <a href="#" data-target="cuerpo">Cuerpo</a>
-    <a href="#" data-target="vips">Beneficios VIP</a>
-  </nav>
 
-  <!-- Top nav with Font Awesome icons (functional, scroll to sections) -->
-  <header class="topbar" role="navigation" aria-label="Navegación principal">
-    <a href="#inicio" title="Inicio"><i class="fa-solid fa-house fa-lg"></i><small>Inicio</small></a>
-    <a href="#discord" title="Discord"><i class="fa-brands fa-discord fa-lg"></i><small>Discord</small></a>
-    <a href="#roleplay" title="Roleplay"><i class="fa-solid fa-chess-king fa-lg"></i><small>Roleplay</small></a>
-    <a href="#robos" title="Robos"><i class="fa-solid fa-sack-dollar fa-lg"></i><small>Robos</small></a>
-    <a href="#armas" title="Armas"><i class="fa-solid fa-gun fa-lg"></i><small>Armas</small></a>
-    <a href="#cuerpo" title="Cuerpo"><i class="fa-solid fa-person-chalkboard fa-lg"></i><small>Cuerpo</small></a>
-    <a href="#vips" title="VIPs"><i class="fa-solid fa-crown fa-lg"></i><small>VIPs</small></a>
+  <header class="topbar" role="navigation" aria-label="Menú de navegación principal">
+    <div class="pill-menu-container">
+      <a href="#inicio" title="Inicio" class="active" data-section="inicio"><i class="fa-solid fa-house"></i></a>
+      <a href="#discord" title="Normativa Discord" data-section="discord"><i class="fa-brands fa-discord"></i></a>
+      <a href="#roleplay" title="Normativa Roleplay" data-section="roleplay"><i class="fa-solid fa-chess-king"></i></a>
+      <a href="#robos" title="Robos ERLC" data-section="robos"><i class="fa-solid fa-sack-dollar"></i></a>
+      <a href="#armas" title="Armas y Calibres" data-section="armas"><i class="fa-solid fa-gun"></i></a>
+      <a href="#vips" title="Beneficios VIP" data-section="vips"><i class="fa-solid fa-crown"></i></a>
+      <a href="#cuerpo" title="Normativa Cuerpo" data-section="cuerpo"><i class="fa-solid fa-person"></i></a>
+      <a href="#conceptos" title="Conceptos RP" data-section="conceptos"><i class="fa-solid fa-lightbulb"></i></a>
+    </div>
   </header>
 
-  <!-- Main container -->
   <div class="container">
 
-    <!-- INICIO -->
     <section id="inicio" class="active">
       <h1>Chile City RP</h1>
       <h2>¿Quienes Somos?</h2>
       <p>Somos un servidor de roleplay chileno en el cual intentaremos que vivas la mejor experiencia de rol, Contamos con un bot oficial que mantiene comandos efectivos para mejorar la experiencia del roleplay.</p>
     </section>
 
-    <!-- NORMATIVA DISCORD -->
     <section id="discord" aria-labelledby="discordTitle">
-      <h1 id="discordTitle">Normativa Discord</h1>
+      <h1 id="discordTitle">💬 Normativa Discord</h1>
       <h2>Recuerda respetar las normativas establecidas en este servidor.</h2>
 
       <div style="border:2px solid var(--gold);padding:14px;border-radius:10px;background:var(--glass-strong);">
@@ -225,9 +291,8 @@
       </div>
     </section>
 
-    <!-- NORMATIVA ROLEPLAY -->
     <section id="roleplay" aria-labelledby="roleplayTitle">
-      <h1 id="roleplayTitle">Normativa Roleplay</h1>
+      <h1 id="roleplayTitle">🎭 Normativa Roleplay</h1>
       <div style="border:2px solid var(--gold);padding:12px;border-radius:10px;background:var(--glass-strong)">
         <h3 style="color:var(--gold);text-align:center;margin-bottom:12px">Normativa Roleplay</h3>
         <ul style="list-style:none;padding:0;margin:0;text-align:left;color:var(--text);font-size:15px;">
@@ -255,9 +320,8 @@
       </div>
     </section>
 
-    <!-- CONCEPTOS -->
     <section id="conceptos">
-      <h1>Conceptos de Roleplay</h1>
+      <h1>💡 Conceptos de Roleplay</h1>
       <div style="border:2px solid var(--gold);padding:12px;border-radius:10px;background:var(--glass-strong)">
         <h3 style="color:var(--gold);text-align:center;margin-bottom:12px">Conceptos de Roleplay</h3>
         <ul style="list-style:none;padding:0;margin:0;text-align:left;color:var(--text);font-size:15px;">
@@ -279,9 +343,8 @@
       </div>
     </section>
 
-    <!-- ROBOS ERLC -->
     <section id="robos">
-      <h1>Normativa Robos ERLC</h1>
+      <h1>💰 Normativa Robos ERLC</h1>
 
       <div class="vip-hint">
         <div class="header">Robo a Banco / Joyería</div>
@@ -324,9 +387,8 @@
       </div>
     </section>
 
-    <!-- ZONAS SEGURAS -->
     <section id="zonas">
-      <h1>Zonas seguras del mapa de ERLC</h1>
+      <h1>🛡️ Zonas seguras del mapa de ERLC</h1>
       <p>Las zonas seguras en el mapa son áreas donde no se permite realizar roles agresivos. Si observas a alguien infringiendo esta norma, por favor, llama al moderador utilizando el comando <code>!mod</code> y él tomará las acciones correspondientes.</p>
       <h3>Zonas Seguras:</h3>
       <ul style="text-align:left;color:var(--text);line-height:1.7">
@@ -338,9 +400,8 @@
       </ul>
     </section>
 
-    <!-- ARMAS -->
     <section id="armas">
-      <h1>Armas y sus calibres</h1>
+      <h1>🔫 Armas y sus calibres</h1>
       <p>Recordatorio: Las armas de alto calibre no podrán ser utilizadas en ciudad y las armas de medio calibre pueden ser utilizadas en ciudad con alerta amarilla.</p>
 
       <div class="table" role="table" aria-label="Armas y calibres">
@@ -362,9 +423,8 @@
       </div>
     </section>
 
-    <!-- CK -->
     <section id="ck">
-      <h1>Tipos de CK</h1>
+      <h1>☠️ Tipos de CK</h1>
 
       <div class="vip-hint">
         <div class="header">CK Administrativo</div>
@@ -402,9 +462,8 @@
       </div>
     </section>
 
-    <!-- STREAMER -->
     <section id="streamer">
-      <h1>Normativa Streamer</h1>
+      <h1>🔴 Normativa Streamer</h1>
       <ul style="text-align:left;color:var(--text);line-height:1.7">
         <li><strong>Comportamiento:</strong> El streamer debe mantener conducta adecuada y evitar antiroles.</li>
         <li><strong>Sanciones:</strong> Estar en directo no exime de sanciones; puede ser sancionado tras la transmisión.</li>
@@ -413,16 +472,14 @@
       </ul>
     </section>
 
-    <!-- ENTORNOS -->
     <section id="entornos">
-      <h1>Sistema Entornos</h1>
+      <h1>🗺️ Sistema Entornos</h1>
       <p>Al realizar un robo, deberás enviar el entorno con el comando <code>/entorno</code> especificando: qué hiciste, cómo te fuiste, quiénes participaron (anonimamente), si hay rehenes, etc.</p>
       <p><strong>Ejemplo de entorno:</strong><br>Se vería un sujeto robar un Chevrolet Camaro SS en Las Condes. El sujeto estaría armado y se dirige a asaltar la Copec.</p>
     </section>
 
-    <!-- CUERPO -->
     <section id="cuerpo">
-      <h1>Cuerpo</h1>
+      <h1>🧑 Cuerpo</h1>
       <div class="vip-hint">
         <div class="header">Cuerpo</div>
         <div class="content">
@@ -431,11 +488,9 @@
       </div>
     </section>
 
-    <!-- VIPS -->
     <section id="vips">
-      <h1>Beneficios VIP</h1>
+      <h1>👑 Beneficios VIP</h1>
 
-      <!-- VIP Selector (emoji buttons) -->
       <div class="vip-selector" role="tablist" aria-label="Selector de VIPs">
         <button data-filter="all" class="active" aria-pressed="true">🔁 Todos</button>
         <button data-filter="vip-plus" aria-pressed="false">👑 VIP Chile City +</button>
@@ -446,7 +501,6 @@
         <button data-filter="segundo" aria-pressed="false">🧑‍🤝‍🧑 2Do Personaje</button>
       </div>
 
-      <!-- VIP cards -->
       <div class="vip-cards" id="vipCards">
 
         <div class="vip-card" data-type="vip-plus">
@@ -504,7 +558,6 @@
           </div>
         </div>
 
-        <!-- NEW: 2Do Personaje -->
         <div class="vip-card" data-type="segundo">
           <h3>2Do Personaje — Segundo Personaje</h3>
           <div class="content">
@@ -519,62 +572,89 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
       © 2025 Chile City RP — Desarrollado por Mr Badilla y rodri.ex.e. Todos los derechos reservados.
     </footer>
 
-  </div><!-- /.container -->
-
-  <!-- JavaScript: menú lateral, navegación y VIP selector -->
-  <script>
-    // Side menu toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const sideMenu = document.getElementById('sideMenu');
-    menuBtn.addEventListener('click', () => {
-      sideMenu.classList.toggle('open');
-    });
-
-    // Side menu links -> show section (original behavior)
-    const sideLinks = sideMenu.querySelectorAll('a[data-target]');
+  </div><script>
+    // Seleccionar el cuerpo, el cargador y la imagen del logo
+    const body = document.body;
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const loadingImage = document.getElementById('loading-image');
     const sections = document.querySelectorAll('section');
-    sideLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = link.dataset.target;
-        // if section exists, show it and scroll into view
-        const sec = document.getElementById(target);
-        if(sec){
-          // hide all
-          sections.forEach(s => s.classList.remove('active'));
-          // show chosen
-          sec.classList.add('active');
-          sec.scrollIntoView({behavior:'smooth', block:'start'});
-          // close side menu on small screens
-          sideMenu.classList.remove('open');
-        }
-      });
-    });
+    const pillMenuLinks = document.querySelectorAll('.pill-menu-container a');
 
-    // Topbar links (anchor navigation)
-    const topLinks = document.querySelectorAll('header.topbar a[href^="#"]');
-    topLinks.forEach(a => {
-      a.addEventListener('click', (e) => {
-        // let anchor work naturally via href
-        // but also ensure sections active state matches
-        const href = a.getAttribute('href');
-        if(href && href.startsWith('#')){
-          const id = href.substring(1);
-          const sec = document.getElementById(id);
-          if(sec){
-            e.preventDefault();
+    // Función para desplazarse y activar una sección
+    function scrollToAndActivate(id) {
+        const sec = document.getElementById(id);
+        if(sec){
+            // 1. Ocultar todas las secciones y activar la seleccionada
             sections.forEach(s => s.classList.remove('active'));
             sec.classList.add('active');
+            
+            // 2. Marcar el enlace del menú de pastilla como activo
+            pillMenuLinks.forEach(a => {
+                if (a.dataset.section === id) {
+                    a.classList.add('active');
+                } else {
+                    a.classList.remove('active');
+                }
+            });
+            
+            // 3. Desplazar
             sec.scrollIntoView({behavior:'smooth', block:'start'});
-          }
+        }
+    }
+
+    // Navegación (Menú de pastilla)
+    pillMenuLinks.forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          const id = href.substring(1);
+          scrollToAndActivate(id);
         }
       });
     });
+
+    // Control del Logo Giratorio (Cargador)
+    window.addEventListener('load', () => {
+      // Retraso de 1 segundo para asegurar que se ve la animación
+      setTimeout(() => {
+        loadingImage.classList.remove('spinning');
+        loadingOverlay.style.opacity = '0';
+        body.classList.remove('loading');
+        
+        // Ocultar completamente después de la transición de opacidad
+        setTimeout(() => {
+            loadingOverlay.style.display = 'none';
+        }, 500); // 500ms coincide con la transición de opacidad en CSS
+      }, 1000); 
+    });
+
+
+    // Inicialización al cargar el DOM (Asegura la sección 'inicio' y el filtro VIP)
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Activar la sección 'inicio' y su botón en el menú de pastilla por defecto
+      sections.forEach(s => s.classList.remove('active'));
+      const start = document.getElementById('inicio');
+      if(start) start.classList.add('active');
+      
+      const homeLink = document.querySelector('.pill-menu-container a[data-section="inicio"]');
+      if(homeLink) homeLink.classList.add('active');
+      
+      // 2. Asegurar que el filtro VIP 'Todos' esté activo
+      const def = document.querySelector('.vip-selector button[data-filter="all"]');
+      if(def) { def.classList.add('active'); def.setAttribute('aria-pressed','true'); }
+
+      // 3. Opcional: Si el logo URL no se ha cambiado, usa un icono FA por defecto
+      if (loadingImage.getAttribute('src') === 'TU_URL_DEL_LOGO_AQUI') {
+        loadingImage.style.display = 'none'; // Oculta la imagen si la URL por defecto no se cambió
+        // Se sugiere reemplazar "TU_URL_DEL_LOGO_AQUI" por una URL de imagen real.
+      }
+    });
+
 
     // VIP selector buttons behavior (filtering)
     const vipSelector = document.querySelectorAll('.vip-selector button');
@@ -601,26 +681,17 @@
         if(vipSection){
           sections.forEach(s => s.classList.remove('active'));
           vipSection.classList.add('active');
+          
+          // Marcar el botón 'VIPs' en el menú superior como activo
+          pillMenuLinks.forEach(a => {
+            if (a.dataset.section === 'vips') a.classList.add('active');
+            else a.classList.remove('active');
+          });
+
+          // Scroll solo dentro de la sección VIP, no al inicio de la página.
           vipSection.scrollIntoView({behavior:'smooth', block:'start'});
         }
       });
-    });
-
-    // By default, ensure initial active section is inicio
-    document.addEventListener('DOMContentLoaded', () => {
-      sections.forEach(s => s.classList.remove('active'));
-      const start = document.getElementById('inicio');
-      if(start) start.classList.add('active');
-      // ensure vip selector default 'all' is active
-      const def = document.querySelector('.vip-selector button[data-filter="all"]');
-      if(def) { def.classList.add('active'); def.setAttribute('aria-pressed','true'); }
-    });
-
-    // Optional: clicking outside side menu closes it (mobile)
-    document.addEventListener('click', (e) => {
-      if(!sideMenu.contains(e.target) && !menuBtn.contains(e.target)) {
-        sideMenu.classList.remove('open');
-      }
     });
   </script>
 </body>
